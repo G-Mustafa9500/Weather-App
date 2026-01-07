@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App with Stars</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #020b2d, #071a52);
+            color: #fff;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* STARS ANIMATION */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/stardust.png') repeat top center;
+            animation: moveStars 60s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes moveStars {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        /* MAIN LAYOUT */
+        .wrapper {
+            width: 90%;
+            max-width: 1000px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        /* LEFT TEXT */
+        .left {
+            max-width: 400px;
+        }
+
+        .left h1 {
+            font-size: 48px;
+            font-weight: 700;
+            color: #2ef2a3;
+        }
+
+        .left span {
+            color: #6ee7ff;
+        }
+
+        .left p {
+            margin-top: 10px;
+            opacity: .8;
+        }
+
+        .arrow {
+            margin-top: 20px;
+            font-size: 60px;
+            transform: rotate(180deg);
+        }
+
+        /* RIGHT CARD */
+        .card {
+            width: 280px;
+            height: 420px;
+            background: linear-gradient(180deg, #2dd4bf, #22c55e);
+            border-radius: 25px;
+            padding: 20px;
+            color: #002b1f;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .search {
+            display: flex;
+            gap: 8px;
+        }
+
+        .search input {
+            flex: 1;
+            padding: 6px 10px;
+            border: none;
+            border-radius: 10px;
+        }
+
+        .search button {
+            border: none;
+            border-radius: 10px;
+            padding: 6px 10px;
+            cursor: pointer;
+        }
+
+        .icon {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .icon img {
+            width: 100px;
+        }
+
+        .temp {
+            font-size: 48px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .city {
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .details {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            font-size: 12px;
+            opacity: .9;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="stars"></div> <!-- Stars Background -->
+
+<div class="wrapper">
+
+    <!-- LEFT TEXT -->
+    <div class="left">
+        <h1>Weather App<br><span>using javascript</span></h1>
+        <p>Real-time weather app using OpenWeather API</p>
+        <div class="arrow">➡️</div>
+    </div>
+
+    <!-- RIGHT CARD -->
+    <div class="card">
+        <form class="search" onsubmit="getWeather(event)">
+            <input id="cityInput" value="New York">
+            <button>🔍</button>
+        </form>
+
+        <div class="icon">
+            <img id="icon">
+        </div>
+
+        <div class="temp" id="temp">--°C</div>
+        <div class="city" id="city">City</div>
+
+        <div class="details">
+            <div>💧 <span id="humidity">--</span>%</div>
+            <div>💨 <span id="wind">--</span> km/h</div>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/axios@1.6.7/dist/axios.min.js"></script>
+
+<script>
+const API_KEY = "d2bc6373ea337f2551b79a6ad06cadf7";
+
+async function getWeather(e){
+    e.preventDefault();
+    const cityName = cityInput.value;
+
+    const res = await axios.get(
+        `https://api.openweathermap.org/data/2.5/weather?q=${cityName}&appid=${API_KEY}&units=metric`
+    );
+
+    temp.innerText = Math.round(res.data.main.temp) + "°C";
+    city.innerText = res.data.name;
+    humidity.innerText = res.data.main.humidity;
+    wind.innerText = Math.round(res.data.wind.speed * 3.6);
+    icon.src = `https://openweathermap.org/img/wn/${res.data.weather[0].icon}@2x.png`;
+}
+
+getWeather(new Event("submit"));
+</script>
+
+</body>
+</html>
